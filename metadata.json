@@ -1,0 +1,6 @@
+{
+  "name": "Roma India — Automotive Car Seat Covers",
+  "description": "Official Roma India automotive car seat covers storefront with car brand filtering, Flipkart-style order checkout and tracking, and a live admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,550 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A car seat cover design listed on the Roma India storefront.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "color": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "price": {
+          "type": "number"
+        },
+        "mrp": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "number"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "reviewCount": {
+          "type": "number"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 450000
+        },
+        "galleryUrls": {
+          "type": "array"
+        },
+        "carBrands": {
+          "type": "array"
+        },
+        "features": {
+          "type": "array"
+        },
+        "material": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "warranty": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2500
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "slug",
+        "category",
+        "color",
+        "price",
+        "mrp",
+        "stock",
+        "rating",
+        "reviewCount",
+        "imageUrl",
+        "carBrands",
+        "material",
+        "warranty",
+        "description",
+        "featured",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer seat cover booking or purchase order.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 350
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "pincode": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 10
+        },
+        "carBrand": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "carModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "carYear": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 10
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["COD", "UPI", "CARD"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["Pending", "Paid", "Refunded"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Packed", "Shipped", "Out for Delivery", "Delivered", "Cancelled"]
+        },
+        "items": {
+          "type": "array"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "trackingId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "courierName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "shippingAddress",
+        "city",
+        "state",
+        "pincode",
+        "carBrand",
+        "carModel",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "items",
+        "itemCount",
+        "subtotal",
+        "discount",
+        "shippingFee",
+        "totalAmount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer review for a seat cover product.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "carModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "number"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 800
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "productId",
+        "productName",
+        "authorName",
+        "rating",
+        "comment",
+        "verified",
+        "createdAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer inquiry submitted via Contact Us form.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 140
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "In Progress", "Resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Live storefront configuration including custom domain, contact info, and hero settings.",
+      "type": "object",
+      "properties": {
+        "brandName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "customDomain": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "heroTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "heroSubtitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 180
+        },
+        "supportPhone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30
+        },
+        "supportEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "factoryAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 250
+        },
+        "freeShippingThreshold": {
+          "type": "number"
+        },
+        "announcementText": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "brandName",
+        "tagline",
+        "customDomain",
+        "heroTitle",
+        "heroSubtitle",
+        "supportPhone",
+        "supportEmail",
+        "factoryAddress",
+        "freeShippingThreshold",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Private customer address and wishlist stored under PII-isolated path.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "defaultAddress": {
+          "type": "string",
+          "maxLength": 350
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "pincode": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "wishlistIds": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin record granting seller dashboard access.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "role",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/Product"
+      },
+      "description": "Publicly readable car seat cover catalog; admin-managed."
+    },
+    "/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/Order"
+      },
+      "description": "Customer bookings and orders; isolated to owner or admin."
+    },
+    "/reviews/{reviewId}": {
+      "schema": {
+        "$ref": "#/entities/Review"
+      },
+      "description": "Customer product reviews; publicly readable, verified user writable."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": {
+        "$ref": "#/entities/Inquiry"
+      },
+      "description": "Contact form inquiries; publicly creatable, admin-only readable."
+    },
+    "/storeConfig/{configId}": {
+      "schema": {
+        "$ref": "#/entities/StoreConfig"
+      },
+      "description": "Storefront domain, branding, and contact config; public get, admin write."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": {
+        "$ref": "#/entities/UserPrivateProfile"
+      },
+      "description": "PII-isolated customer profile, shipping details, and wishlist."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Admin role registry; admin-only access."
+    }
+  }
+}
